@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colegio de Policía — Filial 2 | Registro de Aspirantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #eef2f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --navy-900: #0b192c;
+      --navy-800: #13294b;
+      --navy-700: #1e3a5f;
+      --accent-gold: #c59b27;
+      --border-soft: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --good-bg: #ecfdf5;
+      --good-border: #a7f3d0;
+      --good-text: #15803d;
+      --bad-bg: #fef2f2;
+      --bad-border: #fecaca;
+      --bad-text: #dc2626;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 40px -15px rgba(11, 25, 44, 0.18);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== LOGIN SCREEN ==================== */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(19, 41, 75, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(197, 155, 39, 0.09) 0%, transparent 45%),
+        var(--bg-canvas);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy-900), var(--navy-700), var(--accent-gold));
+    }
+
+    .filial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(197, 155, 39, 0.45);
+    }
+
+    .login-shield-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px auto 16px;
+    }
+
+    /* Imagen institucional sin modificaciones, recortes ni filtros */
+    .login-shield-box img {
+      max-width: 185px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .login-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.01em;
+    }
+
+    .login-subtitle {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: var(--bg-surface);
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--navy-700);
+    }
+
+    .btn-danger-soft {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border-color: var(--bad-border);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    .login-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-border);
+      color: var(--bad-text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .login-hint {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==================== APP SHELL ==================== */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-md);
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-shield {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .topbar-titles h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-filial {
+      background: rgba(197, 155, 39, 0.2);
+      color: #f6d87e;
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .topbar-titles p {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-logout:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .main-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* ==================== ICON NAVIGATION & ALERTS BAR ==================== */
+    .icon-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .icon-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .icon-nav-btn:hover {
+      border-color: var(--navy-700);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .icon-nav-btn.active {
+      border-color: var(--navy-900);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.12), var(--shadow-md);
+    }
+
+    .nav-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .nav-icon-circle.gold {
+      background: linear-gradient(135deg, #9a7412, var(--accent-gold));
+      color: #ffffff;
+    }
+
+    .nav-icon-circle.alert-circle {
+      background: var(--bad-text);
+      color: #ffffff;
+    }
+
+    .nav-btn-label {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: block;
+    }
+
+    .nav-btn-desc {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .badge-count {
+      margin-left: auto;
+      background: var(--bad-text);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-count.neutral {
+      background: var(--navy-800);
+    }
+
+    /* ==================== SUMMARY KPI STRIP ==================== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-top: 4px;
+    }
+
+    .kpi-value.good {
+      color: var(--good-text);
+    }
+
+    .kpi-value.bad {
+      color: var(--bad-text);
+    }
+
+    /* ==================== SECTION CARDS ==================== */
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .panel-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .panel-subtitle {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    /* ==================== DEVICE PHOTO UPLOADER ==================== */
+    .photo-upload-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-frame {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .photo-preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==================== SANCTIONS BUILDER INSIDE FORM/MODAL ==================== */
+    .sanctions-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+    }
+
+    .sanctions-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .sanctions-box-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .hours-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--good-bg);
+      color: var(--good-text);
+      border: 1px solid var(--good-border);
+    }
+
+    .hours-counter-pill.over-limit {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border-color: var(--bad-border);
+    }
+
+    .sanction-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sanction-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sanction-item-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-700);
+    }
+
+    .sanction-item-text {
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+
+    .sanction-hours-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--navy-900);
+      white-space: nowrap;
+    }
+
+    /* ==================== SEARCH & CONDUCT DIVIDED SECTIONS ==================== */
+    .search-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input-wrap .form-control {
+      padding-left: 38px;
+    }
+
+    .conduct-split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .conduct-column {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-subtle);
+    }
+
+    .conduct-column.good-col {
+      border-color: var(--good-border);
+      background: rgba(236, 253, 245, 0.35);
+    }
+
+    .conduct-column.bad-col {
+      border-color: var(--bad-border);
+      background: rgba(254, 242, 242, 0.4);
+    }
+
+    .conduct-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .conduct-col-title.good {
+      color: #15803d;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .conduct-col-title.bad {
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .aspirante-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .aspirante-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .aspirante-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .aspirante-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #e2e8f0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--navy-800);
+      font-size: 1.1rem;
+    }
+
+    .aspirante-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .aspirante-ci {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Requisito explícito: BUENA CONDUCTA en letras verdes e INDICIPLINADO en letras rojas */
+    .status-buena-conducta {
+      color: #16a34a;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .status-indisciplinado {
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .alert-500-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-border);
+      color: #dc2626;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .aspirante-details-grid {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    .detail-item span {
+      color: var(--ink-muted);
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .detail-item strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .card-footer-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== NOTIFICATIONS PANEL ==================== */
+    .notif-card {
+      border: 1.5px solid var(--bad-border);
+      background: var(--bad-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .notif-card-title {
+      color: #dc2626;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .notif-card-meta {
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+      margin-top: 4px;
+    }
+
+    /* ==================== MODAL FOR MANAGING SANCTIONS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 80;
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    @media (max-width: 640px) {
+      .main-container {
+        padding: 14px;
+      }
+      .panel-card {
+        padding: 18px;
+      }
+      .conduct-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PANTALLA DE INICIO DE SESIÓN ==================== -->
+  <section id="loginScreen" class="login-wrapper" aria-label="Inicio de sesión">
+    <div class="login-card">
+      <div class="filial-badge">Filial 2</div>
+
+      <!-- Escudo institucional sin modificaciones tal cual se ve en la imagen -->
+      <div class="login-shield-box">
+        <img src="assets/escudo-colepol.png" alt="Escudo Colegio de Policía Sgto. Aydte. José Merlo Saravia" />
+      </div>
+
+      <h1 class="login-title">Colegio de Policía</h1>
+      <p class="login-subtitle">Sgto. Aydte. José Merlo Saravia · Filial 2 · Registro de Aspirantes</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginUser">Usuario</label>
+          <input
+            type="text"
+            id="loginUser"
+            class="form-control"
+            placeholder="Ingrese usuario"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Contraseña</label>
+          <input
+            type="password"
+            id="loginPassword"
+            class="form-control"
+            placeholder="Ingrese contraseña"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+
+        <div id="loginError" class="login-error hidden" role="alert">
+          Credenciales inválidas. Verifique el usuario y la contraseña.
+        </div>
+      </form>
+
+      <div class="login-hint">
+        Acceso institucional · <strong>Filial 2</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APLICACIÓN PRINCIPAL ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <img src="assets/escudo-colepol.png" alt="Escudo Colegio de Policía" class="topbar-shield" />
+          <div class="topbar-titles">
+            <h1>
+              Registro de Aspirantes <span class="pill-filial">Filial 2</span>
+            </h1>
+            <p>Colegio de Policía “Sgto. Aydte. José Merlo Saravia”</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="logoutBtn" class="btn btn-logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Navegación principal por iconos -->
+      <nav class="icon-nav-grid" aria-label="Acciones principales">
+        <button type="button" class="icon-nav-btn active" data-tab="agregar" id="navAgregar">
+          <span class="nav-icon-circle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+          </span>
+          <span>
+            <span class="nav-btn-label">Agregar Aspirante</span>
+            <span class="nav-btn-desc">Registrar datos y sanciones</span>
+          </span>
+        </button>
+
+        <button type="button" class="icon-nav-btn" data-tab="ver" id="navVer">
+          <span class="nav-icon-circle gold" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+          <span>
+            <span class="nav-btn-label">Ver Aspirantes</span>
+            <span class="nav-btn-desc">Buena conducta e indisciplinados</span>
+          </span>
+          <span class="badge-count neutral" id="totalAspirantesBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-nav-btn" data-tab="buscar" id="navBuscar">
+          <span class="nav-icon-circle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <span>
+            <span class="nav-btn-label">Buscar Aspirante</span>
+            <span class="nav-btn-desc">Filtrar en apartados y registros</span>
+          </span>
+        </button>
+
+        <button type="button" class="icon-nav-btn" data-tab="notificaciones" id="navNotificaciones">
+          <span class="nav-icon-circle alert-circle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </span>
+          <span>
+            <span class="nav-btn-label">Notificaciones</span>
+            <span class="nav-btn-desc">Superan 500 h menos de franco</span>
+          </span>
+          <span class="badge-count" id="notifCountBadge">0</span>
+        </button>
+      </nav>
+
+      <!-- Resumen rápido -->
+      <section class="kpi-strip" aria-label="Indicadores generales">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Registrados · Filial 2</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Buena Conducta</div>
+          <div class="kpi-value good" id="kpiBuena">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Indisciplinados</div>
+          <div class="kpi-value bad" id="kpiIndisciplinados">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Notificaciones (+500 h)</div>
+          <div class="kpi-value bad" id="kpiAlertas">0</div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN: AGREGAR ASPIRANTE ==================== -->
+      <section id="sectionAgregar" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Agregar Aspirante — Filial 2</h2>
+            <p class="panel-subtitle">Complete los datos personales, fotografía desde el dispositivo y sanciones registradas.</p>
+          </div>
+        </div>
+
+        <form id="aspiranteForm" novalidate>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label" for="nombre">Nombre *</label>
+              <input type="text" id="nombre" class="form-control" placeholder="Ej.: Carlos Alberto" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apellido">Apellido *</label>
+              <input type="text" id="apellido" class="form-control" placeholder="Ej.: Benítez Gómez" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edad">Edad *</label>
+              <input type="number" id="edad" class="form-control" min="16" max="45" placeholder="Ej.: 20" required />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label" for="cedula">Cédula *</label>
+              <input type="text" id="cedula" class="form-control" placeholder="Ej.: 5.432.198" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="residencia">Residencia *</label>
+              <input type="text" id="residencia" class="form-control" placeholder="Ej.: Encarnación, Itapúa" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="comisaria">Comisaría Jurisdiccional *</label>
+              <input type="text" id="comisaria" class="form-control" placeholder="Ej.: Comisaría 1.ª Encarnación" required />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label" for="telefono">Número de Teléfono *</label>
+              <input type="tel" id="telefono" class="form-control" placeholder="Ej.: 0981 123 456" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="telefonoPadre">Número de Teléfono del Padre *</label>
+              <input type="tel" id="telefonoPadre" class="form-control" placeholder="Ej.: 0982 234 567" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="telefonoMadre">Número de Teléfono de la Madre *</label>
+              <input type="tel" id="telefonoMadre" class="form-control" placeholder="Ej.: 0983 345 678" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="fotoArchivo">Foto del Aspirante (solo archivo desde dispositivo — sin cámara)</label>
+              <div class="photo-upload-box">
+                <div class="photo-preview-frame" id="fotoPreviewFrame">
+                  <span>Sin foto</span>
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                  <!-- Sin atributo capture para evitar apertura directa de cámara -->
+                  <input
+                    type="file"
+                    id="fotoArchivo"
+                    class="form-control"
+                    accept="image/png, image/jpeg, image/webp"
+                  />
+                  <small style="color: var(--ink-muted); display: block; margin-top: 6px; font-size: 0.76rem;">
+                    Seleccione una imagen guardada en su dispositivo (JPG, PNG o WEBP).
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="conductaManual">Clasificación de Conducta</label>
+              <select id="conductaManual" class="form-control">
+                <option value="AUTO">Automática según sanciones (0 sanciones = BUENA CONDUCTA)</option>
+                <option value="BUENA CONDUCTA">BUENA CONDUCTA (letras verdes)</option>
+                <option value="INDICIPLINADO">INDICIPLINADO (letras rojas)</option>
+              </select>
+              <small style="color: var(--ink-muted); display: block; margin-top: 6px; font-size: 0.76rem;">
+                Si se registran sanciones, el aspirante se clasifica como <strong>INDICIPLINADO</strong> a menos que seleccione manualmente otra opción.
+              </small>
+            </div>
+          </div>
+
+          <!-- Apartado de sanciones durante el registro -->
+          <div class="sanctions-box">
+            <div class="sanctions-box-header">
+              <div class="sanctions-box-title">Sanciones del Aspirante (Artículo, Texto y Horas Menos de Franco)</div>
+              <div class="hours-counter-pill" id="formHoursCounter">
+                Suma total: 0 horas menos de franco
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="sancionArticulo">Artículo</label>
+                <input type="text" id="sancionArticulo" class="form-control" placeholder="Ej.: Art. 42 Inc. b" />
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="sancionHoras">Horas menos de franco</label>
+                <input type="number" id="sancionHoras" class="form-control" min="1" step="1" placeholder="Ej.: 48" />
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0; display: flex; align-items: flex-end;">
+                <button type="button" id="addDraftSanctionBtn" class="btn btn-secondary" style="width: 100%;">
+                  + Agregar sanción
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
+              <label class="form-label" for="sancionTexto">Texto de la sanción</label>
+              <textarea id="sancionTexto" class="form-control" placeholder="Describa el motivo o texto de la sanción disciplinaria..."></textarea>
+            </div>
+
+            <div id="draftSanctionsList" class="sanction-list"></div>
+          </div>
+
+          <div style="margin-top: 22px; display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap;">
+            <button type="reset" id="resetAspiranteFormBtn" class="btn btn-secondary">Limpiar formulario</button>
+            <button type="submit" class="btn btn-primary" style="width: auto; min-width: 210px;">
+              Guardar Aspirante
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== SECCIÓN: VER / BUSCAR (DIVIDIDO EN CONDUCTA) ==================== -->
+      <section id="sectionListado" class="panel-card hidden">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="listadoTitle">Aspirantes por Conducta — Filial 2</h2>
+            <p class="panel-subtitle" id="listadoSubtitle">
+              Divididos en BUENA CONDUCTA (verde) e INDICIPLINADOS (rojo) con búsqueda interna.
+            </p>
+          </div>
+        </div>
+
+        <!-- Buscador interno dentro de los apartados -->
+        <div class="search-toolbar">
+          <div class="search-input-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="internalSearchInput"
+              class="form-control"
+              placeholder="Buscar dentro de los apartados por nombre, apellido, cédula, comisaría, residencia o artículo..."
+            />
+          </div>
+
+          <select id="conductFilterSelect" class="form-control" style="max-width: 240px;">
+            <option value="TODOS">Todos los apartados</option>
+            <option value="BUENA CONDUCTA">Solo BUENA CONDUCTA</option>
+            <option value="INDICIPLINADO">Solo INDICIPLINADOS</option>
+          </select>
+
+          <button type="button" id="clearSearchBtn" class="btn btn-secondary btn-sm">Limpiar filtro</button>
+        </div>
+
+        <div class="conduct-split-grid">
+          <!-- Apartado BUENA CONDUCTA -->
+          <div class="conduct-column good-col" id="colBuenaConducta">
+            <div class="conduct-col-header">
+              <span class="conduct-col-title good">BUENA CONDUCTA</span>
+              <span class="badge-count" style="background: #16a34a;" id="countBuenaCol">0</span>
+            </div>
+            <div id="listaBuenaConducta"></div>
+          </div>
+
+          <!-- Apartado INDICIPLINADOS -->
+          <div class="conduct-column bad-col" id="colIndisciplinados">
+            <div class="conduct-col-header">
+              <span class="conduct-col-title bad">INDICIPLINADOS</span>
+              <span class="badge-count" id="countIndisciplinadosCol">0</span>
+            </div>
+            <div id="listaIndisciplinados"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN: NOTIFICACIONES (+500 HORAS) ==================== -->
+      <section id="sectionNotificaciones" class="panel-card hidden">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Notificaciones — Límite Superado (500 Horas Menos de Franco)</h2>
+            <p class="panel-subtitle">
+              Listado automático de aspirantes cuya suma acumulada supera las 500 horas menos de franco.
+            </p>
+          </div>
+        </div>
+
+        <div id="notificationsContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL PARA GESTIONAR SANCIONES DE UN ASPIRANTE ==================== -->
+  <div id="sanctionsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle" style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900);">
+            Sanciones del Aspirante
+          </h3>
+          <p id="modalSubtitle" style="font-size: 0.82rem; color: var(--ink-secondary);"></p>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn btn-secondary btn-sm">Cerrar</button>
+      </div>
+
+      <div class="sanctions-box" style="margin-top: 0;">
+        <div class="sanctions-box-header">
+          <span class="sanctions-box-title">Nueva sanción</span>
+          <span class="hours-counter-pill" id="modalHoursCounter">Suma total: 0 h</span>
+        </div>
+
+        <form id="modalSanctionForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="modalArticulo">Artículo *</label>
+              <input type="text" id="modalArticulo" class="form-control" placeholder="Ej.: Art. 51" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalHoras">Horas menos de franco *</label>
+              <input type="number" id="modalHoras" class="form-control" min="1" step="1" placeholder="Ej.: 120" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modalTexto">Texto de la sanción *</label>
+            <textarea id="modalTexto" class="form-control" placeholder="Detalle del texto de la sanción..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: auto;">Registrar sanción</button>
+        </form>
+
+        <div id="modalSanctionsList" class="sanction-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
+  <script>
+    const STORAGE_KEY = "colepol_filial2_aspirantes_v1";
+    const SESSION_KEY = "colepol_filial2_auth_v1";
+    const LIMITE_HORAS_FRANCO = 500;
+
+    const SEED_ASPIRANTES = [
+      {
+        id: "asp-101",
+        nombre: "Mateo Ezequiel",
+        apellido: "Villalba Cáceres",
+        edad: 21,
+        cedula: "5.112.890",
+        residencia: "Encarnación, B° San Isidro",
+        telefono: "0981 410 220",
+        telefonoPadre: "0981 410 221",
+        telefonoMadre: "0981 410 222",
+        comisaria: "Comisaría 4.ª San Isidro",
+        fotoDataUrl: "",
+        conductaOverride: "AUTO",
+        sanciones: []
+      },
+      {
+        id: "asp-102",
+        nombre: "Lucas Sebastián",
+        apellido: "Rojas Giménez",
+        edad: 22,
+        cedula: "4.987.321",
+        residencia: "Cambyretá, Ruta 14",
+        telefono: "0985 701 889",
+        telefonoPadre: "0985 701 880",
+        telefonoMadre: "0985 701 881",
+        comisaria: "Comisaría 24.ª Cambyretá",
+        fotoDataUrl: "",
+        conductaOverride: "AUTO",
+        sanciones: [
+          {
+            id: "s-1",
+            articulo: "Art. 28 Inc. a",
+            texto: "Retardo injustificado a la formación matutina en Filial 2.",
+            horas: 24
+          }
+        ]
+      },
+      {
+        id: "asp-103",
+        nombre: "Diego Armando",
+        apellido: "Ferreira Ortíz",
+        edad: 23,
+        cedula: "4.765.109",
+        residencia: "Encarnación, Centro",
+        telefono: "0975 309 441",
+        telefonoPadre: "0975 309 442",
+        telefonoMadre: "0975 309 443",
+        comisaria: "Comisaría 1.ª Encarnación",
+        fotoDataUrl: "",
+        conductaOverride: "AUTO",
+        sanciones: [
+          {
+            id: "s-2",
+            articulo: "Art. 64 Inc. c",
+            texto: "Falta grave al régimen interno y desatención a instrucción reglamentaria.",
+            horas: 320
+          },
+          {
+            id: "s-3",
+            articulo: "Art. 79 Inc. d",
+            texto: "Reincidencia disciplinaria con suspensión prolongada de franco.",
+            horas: 220
+          }
+        ]
+      }
+    ];
+
+    let aspirantes = [];
+    let draftSanctions = [];
+    let draftPhotoDataUrl = "";
+    let activeModalAspiranteId = null;
+
+    function loadAspirantes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_ASPIRANTES));
+          return structuredClone(SEED_ASPIRANTES);
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : structuredClone(SEED_ASPIRANTES);
+      } catch {
+        return structuredClone(SEED_ASPIRANTES);
+      }
+    }
+
+    function saveAspirantes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(aspirantes));
+    }
+
+    function calcularHorasSancion(asp) {
+      if (!Array.isArray(asp.sanciones)) return 0;
+      return asp.sanciones.reduce((acc, s) => acc + (Number(s.horas) || 0), 0);
+    }
+
+    function obtenerConducta(asp) {
+      if (asp.conductaOverride === "BUENA CONDUCTA" || asp.conductaOverride === "INDICIPLINADO") {
+        return asp.conductaOverride;
+      }
+      const totalHoras = calcularHorasSancion(asp);
+      const tieneSanciones = Array.isArray(asp.sanciones) && asp.sanciones.length > 0;
+      return (tieneSanciones || totalHoras > 0) ? "INDICIPLINADO" : "BUENA CONDUCTA";
+    }
+
+    function superaLimite500(asp) {
+      return calcularHorasSancion(asp) > LIMITE_HORAS_FRANCO;
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = message;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 3200);
+    }
+
+    // ==================== AUTH ====================
+    function checkSession() {
+      const logged = sessionStorage.getItem(SESSION_KEY) === "true";
+      document.getElementById("loginScreen").classList.toggle("hidden", logged);
+      document.getElementById("appShell").classList.toggle("hidden", !logged);
+      if (logged) {
+        aspirantes = loadAspirantes();
+        renderAll();
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPassword").value.trim();
+      const errorBox = document.getElementById("loginError");
+
+      if (user === "colepol" && pass === "colepol") {
+        errorBox.classList.add("hidden");
+        sessionStorage.setItem(SESSION_KEY, "true");
+        aspirantes = loadAspirantes();
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("appShell").classList.remove("hidden");
+        renderAll();
+        showToast("Sesión iniciada — Filial 2");
+      } else {
+        errorBox.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("loginForm").reset();
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    });
+
+    // ==================== NAVIGATION ====================
+    const tabsMap = {
+      agregar: { section: "sectionAgregar", btn: "navAgregar" },
+      ver: { section: "sectionListado", btn: "navVer" },
+      buscar: { section: "sectionListado", btn: "navBuscar" },
+      notificaciones: { section: "sectionNotificaciones", btn: "navNotificaciones" }
+    };
+
+    function switchTab(tabName) {
+      Object.values(tabsMap).forEach(({ section, btn }) => {
+        document.getElementById(section).classList.add("hidden");
+        document.getElementById(btn).classList.remove("active");
+      });
+
+      const target = tabsMap[tabName] || tabsMap.agregar;
+      document.getElementById(target.section).classList.remove("hidden");
+      document.getElementById(target.btn).classList.add("active");
+
+      if (tabName === "buscar") {
+        document.getElementById("listadoTitle").textContent = "Buscar Aspirante en Apartados — Filial 2";
+        document.getElementById("listadoSubtitle").textContent =
+          "Busque dentro de BUENA CONDUCTA e INDICIPLINADOS por nombre, cédula, comisaría o artículo.";
+        setTimeout(() => document.getElementById("internalSearchInput").focus(), 50);
+      } else if (tabName === "ver") {
+        document.getElementById("listadoTitle").textContent = "Aspirantes por Conducta — Filial 2";
+        document.getElementById("listadoSubtitle").textContent =
+          "Divididos en BUENA CONDUCTA (verde) e INDICIPLINADOS (rojo) con búsqueda interna.";
+      }
+
+      renderAll();
+    }
+
+    document.querySelectorAll(".icon-nav-btn[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== PHOTO UPLOAD (DEVICE ONLY) ====================
+    document.getElementById("fotoArchivo").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      const preview = document.getElementById("fotoPreviewFrame");
+      if (!file) {
+        draftPhotoDataUrl = "";
+        preview.innerHTML = "<span>Sin foto</span>";
+        return;
+      }
+      if (!file.type.startsWith("image/")) {
+        showToast("Seleccione un archivo de imagen válido.");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftPhotoDataUrl = String(reader.result || "");
+        preview.innerHTML = `<img src="${draftPhotoDataUrl}" alt="Vista previa del aspirante" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==================== DRAFT SANCTIONS IN FORM ====================
+    function renderDraftSanctions() {
+      const listEl = document.getElementById("draftSanctionsList");
+      const counterEl = document.getElementById("formHoursCounter");
+      const totalHoras = draftSanctions.reduce((sum, s) => sum + s.horas, 0);
+
+      counterEl.textContent = `Suma total: ${totalHoras} horas menos de franco`;
+      counterEl.classList.toggle("over-limit", totalHoras > LIMITE_HORAS_FRANCO);
+
+      if (draftSanctions.length === 0) {
+        listEl.innerHTML = `<p style="font-size: 0.8rem; color: var(--ink-muted);">No hay sanciones agregadas en este borrador.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = draftSanctions.map((s, idx) => `
+        <div class="sanction-item">
+          <div>
+            <div class="sanction-item-meta">${escapeHtml(s.articulo)}</div>
+            <div class="sanction-item-text">${escapeHtml(s.texto)}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="sanction-hours-tag">${s.horas} h menos de franco</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeDraftSanction(${idx})" title="Eliminar sanción">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removeDraftSanction = function (idx) {
+      draftSanctions.splice(idx, 1);
+      renderDraftSanctions();
+    };
+
+    document.getElementById("addDraftSanctionBtn").addEventListener("click", () => {
+      const articulo = document.getElementById("sancionArticulo").value.trim();
+      const texto = document.getElementById("sancionTexto").value.trim();
+      const horas = parseInt(document.getElementById("sancionHoras").value, 10);
+
+      if (!articulo || !texto || isNaN(horas) || horas <= 0) {
+        showToast("Complete artículo, texto y horas válidas (> 0) para la sanción.");
+        return;
+      }
+
+      draftSanctions.push({
+        id: "san-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        articulo,
+        texto,
+        horas
+      });
+
+      document.getElementById("sancionArticulo").value = "";
+      document.getElementById("sancionTexto").value = "";
+      document.getElementById("sancionHoras").value = "";
+      renderDraftSanctions();
+    });
+
+    // ==================== SAVE ASPIRANTE ====================
+    document.getElementById("aspiranteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const apellido = document.getElementById("apellido").value.trim();
+      const edad = parseInt(document.getElementById("edad").value, 10);
+      const cedula = document.getElementById("cedula").value.trim();
+      const residencia = document.getElementById("residencia").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const telefonoPadre = document.getElementById("telefonoPadre").value.trim();
+      const telefonoMadre = document.getElementById("telefonoMadre").value.trim();
+      const comisaria = document.getElementById("comisaria").value.trim();
+      const conductaOverride = document.getElementById("conductaManual").value;
+
+      if (
+        !nombre || !apellido || isNaN(edad) || !cedula || !residencia ||
+        !telefono || !telefonoPadre || !telefonoMadre || !comisaria
+      ) {
+        showToast("Complete todos los campos obligatorios del aspirante.");
+        return;
+      }
+
+      const nuevoAspirante = {
+        id: "asp-" + Date.now(),
+        nombre,
+        apellido,
+        edad,
+        cedula,
+        residencia,
+        telefono,
+        telefonoPadre,
+        telefonoMadre,
+        comisaria,
+        fotoDataUrl: draftPhotoDataUrl,
+        conductaOverride,
+        sanciones: structuredClone(draftSanctions)
+      };
+
+      aspirantes.unshift(nuevoAspirante);
+      saveAspirantes();
+
+      document.getElementById("aspiranteForm").reset();
+      draftSanctions = [];
+      draftPhotoDataUrl = "";
+      document.getElementById("fotoPreviewFrame").innerHTML = "<span>Sin foto</span>";
+      renderDraftSanctions();
+      renderAll();
+
+      showToast(`Aspirante ${nombre} ${apellido} guardado en Filial 2.`);
+      switchTab("ver");
+    });
+
+    document.getElementById("resetAspiranteFormBtn").addEventListener("click", () => {
+      draftSanctions = [];
+      draftPhotoDataUrl = "";
+      document.getElementById("fotoPreviewFrame").innerHTML = "<span>Sin foto</span>";
+      renderDraftSanctions();
+    });
+
+    // ==================== RENDER LISTS, SEARCH & NOTIFICATIONS ====================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function matchesSearch(asp, query) {
+      if (!query) return true;
+      const q = query.toLowerCase();
+      const sancionesText = (asp.sanciones || [])
+        .map((s) => `${s.articulo} ${s.texto} ${s.horas}`)
+        .join(" ");
+      const haystack = [
+        asp.nombre,
+        asp.apellido,
+        asp.edad,
+        asp.cedula,
+        asp.residencia,
+        asp.telefono,
+        asp.telefonoPadre,
+        asp.telefonoMadre,
+        asp.comisaria,
+        obtenerConducta(asp),
+        sancionesText
+      ].join(" ").toLowerCase();
+
+      return haystack.includes(q);
+    }
+
+    function renderAspiranteCard(asp) {
+      const conducta = obtenerConducta(asp);
+      const totalHoras = calcularHorasSancion(asp);
+      const supera500 = superaLimite500(asp);
+      const esBuena = conducta === "BUENA CONDUCTA";
+
+      const initials = `${(asp.nombre[0] || "")}${(asp.apellido[0] || "")}`.toUpperCase() || "A";
+      const avatarHtml = asp.fotoDataUrl
+        ? `<img src="${asp.fotoDataUrl}" alt="Foto de ${escapeHtml(asp.nombre)} ${escapeHtml(asp.apellido)}" class="aspirante-avatar" />`
+        : `<div class="aspirante-avatar">${initials}</div>`;
+
+      const statusBadgeHtml = esBuena
+        ? `<span class="status-buena-conducta">BUENA CONDUCTA</span>`
+        : `<span class="status-indisciplinado">INDICIPLINADO</span>`;
+
+      const alertBannerHtml = supera500
+        ? `<div class="alert-500-banner">⚠ ALERTA: Supera el límite de 500 horas menos de franco (${totalHoras} h acumuladas)</div>`
+        : "";
+
+      const sancionesHtml = (asp.sanciones && asp.sanciones.length > 0)
+        ? `
+          <div style="margin-top: 12px; background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 12px;">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--navy-900); margin-bottom: 6px;">
+              Sanciones (${asp.sanciones.length}) · Suma: ${totalHoras} h menos de franco
+            </div>
+            ${asp.sanciones.map((s) => `
+              <div style="font-size: 0.8rem; padding: 5px 0; border-top: 1px dashed var(--border-soft);">
+                <strong>${escapeHtml(s.articulo)}</strong> — <span>${escapeHtml(s.texto)}</span>
+                <span style="font-weight: 700; color: var(--navy-800);"> (${Number(s.horas) || 0} h menos de franco)</span>
+              </div>
+            `).join("")}
+          </div>
+        `
+        : `<div style="margin-top: 10px; font-size: 0.78rem; color: var(--ink-muted);">Sin sanciones registradas (0 h menos de franco).</div>`;
+
+      return `
+        <article class="aspirante-card">
+          <div class="aspirante-card-top">
+            ${avatarHtml}
+            <div style="flex: 1; min-width: 0;">
+              <div class="aspirante-name">${escapeHtml(asp.nombre)} ${escapeHtml(asp.apellido)}</div>
+              <div class="aspirante-ci">C.I.: <strong>${escapeHtml(asp.cedula)}</strong> · Edad: <strong>${escapeHtml(asp.edad)} años</strong></div>
+              ${statusBadgeHtml}
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: 0.72rem; color: var(--ink-muted); display: block;">Horas menos de franco</span>
+              <strong style="font-size: 1rem; color: ${supera500 ? "#dc2626" : "var(--navy-900)"};">${totalHoras} h</strong>
+            </div>
+          </div>
+
+          ${alertBannerHtml}
+
+          <div class="aspirante-details-grid">
+            <div class="detail-item"><span>Residencia</span><strong>${escapeHtml(asp.residencia)}</strong></div>
+            <div class="detail-item"><span>Comisaría Jurisdiccional</span><strong>${escapeHtml(asp.comisaria)}</strong></div>
+            <div class="detail-item"><span>Teléfono</span><strong>${escapeHtml(asp.telefono)}</strong></div>
+            <div class="detail-item"><span>Tel. del Padre</span><strong>${escapeHtml(asp.telefonoPadre)}</strong></div>
+            <div class="detail-item"><span>Tel. de la Madre</span><strong>${escapeHtml(asp.telefonoMadre)}</strong></div>
+          </div>
+
+          ${sancionesHtml}
+
+          <div class="card-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openSanctionsModal('${asp.id}')">
+              Gestionar sanciones (+horas)
+            </button>
+            <button type="button" class="btn btn-danger-soft" onclick="deleteAspirante('${asp.id}')">
+              Eliminar registro
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderConductLists() {
+      const query = document.getElementById("internalSearchInput").value.trim();
+      const filterConducta = document.getElementById("conductFilterSelect").value;
+
+      const filtered = aspirantes.filter((asp) => matchesSearch(asp, query));
+      const buenaList = filtered.filter((asp) => obtenerConducta(asp) === "BUENA CONDUCTA");
+      const indisciplinadosList = filtered.filter((asp) => obtenerConducta(asp) === "INDICIPLINADO");
+
+      const colBuena = document.getElementById("colBuenaConducta");
+      const colBad = document.getElementById("colIndisciplinados");
+
+      colBuena.classList.toggle("hidden", filterConducta === "INDICIPLINADO");
+      colBad.classList.toggle("hidden", filterConducta === "BUENA CONDUCTA");
+
+      document.getElementById("countBuenaCol").textContent = buenaList.length;
+      document.getElementById("countIndisciplinadosCol").textContent = indisciplinadosList.length;
+
+      document.getElementById("listaBuenaConducta").innerHTML = buenaList.length
+        ? buenaList.map(renderAspiranteCard).join("")
+        : `<p style="font-size: 0.85rem; color: var(--ink-muted); padding: 12px 0;">No hay aspirantes en BUENA CONDUCTA con el filtro actual.</p>`;
+
+      document.getElementById("listaIndisciplinados").innerHTML = indisciplinadosList.length
+        ? indisciplinadosList.map(renderAspiranteCard).join("")
+        : `<p style="font-size: 0.85rem; color: var(--ink-muted); padding: 12px 0;">No hay aspirantes INDISCIPLINADOS con el filtro actual.</p>`;
+    }
+
+    function renderNotifications() {
+      const container = document.getElementById("notificationsContainer");
+      const alerted = aspirantes.filter((asp) => superaLimite500(asp));
+
+      if (alerted.length === 0) {
+        container.innerHTML = `
+          <div style="padding: 20px; border-radius: 12px; background: var(--good-bg); border: 1px solid var(--good-border); color: var(--good-text); font-weight: 600;">
+            Ningún aspirante supera actualmente el límite de 500 horas menos de franco.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = alerted.map((asp) => {
+        const total = calcularHorasSancion(asp);
+        const excedente = total - LIMITE_HORAS_FRANCO;
+        return `
+          <div class="notif-card">
+            <div class="notif-card-title">
+              NOTIFICACIÓN DE LÍMITE SUPERADO (+500 h) — ${escapeHtml(asp.nombre)} ${escapeHtml(asp.apellido)}
+            </div>
+            <div class="notif-card-meta">
+              <strong>C.I.:</strong> ${escapeHtml(asp.cedula)} ·
+              <strong>Comisaría Jurisdiccional:</strong> ${escapeHtml(asp.comisaria)} ·
+              <strong>Total acumulado:</strong> <strong style="color:#dc2626;">${total} horas menos de franco</strong> (+${excedente} h sobre el límite de 500 h)
+            </div>
+            <div style="margin-top: 10px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openSanctionsModal('${asp.id}')">
+                Ver / editar sanciones
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderKpis() {
+      const total = aspirantes.length;
+      const buena = aspirantes.filter((a) => obtenerConducta(a) === "BUENA CONDUCTA").length;
+      const indisciplinados = aspirantes.filter((a) => obtenerConducta(a) === "INDICIPLINADO").length;
+      const alertas = aspirantes.filter((a) => superaLimite500(a)).length;
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiBuena").textContent = buena;
+      document.getElementById("kpiIndisciplinados").textContent = indisciplinados;
+      document.getElementById("kpiAlertas").textContent = alertas;
+
+      document.getElementById("totalAspirantesBadge").textContent = total;
+      document.getElementById("notifCountBadge").textContent = alertas;
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderConductLists();
+      renderNotifications();
+    }
+
+    window.deleteAspirante = function (id) {
+      aspirantes = aspirantes.filter((a) => a.id !== id);
+      saveAspirantes();
+      renderAll();
+      showToast("Registro de aspirante eliminado.");
+    };
+
+    // ==================== MODAL FOR EXISTING ASPIRANTE SANCTIONS ====================
+    window.openSanctionsModal = function (aspId) {
+      activeModalAspiranteId = aspId;
+      const asp = aspirantes.find((a) => a.id === aspId);
+      if (!asp) return;
+
+      document.getElementById("modalTitle").textContent = `Sanciones — ${asp.nombre} ${asp.apellido}`;
+      document.getElementById("modalSubtitle").textContent = `C.I.: ${asp.cedula} · Comisaría: ${asp.comisaria}`;
+      renderModalSanctions(asp);
+      document.getElementById("sanctionsModal").classList.remove("hidden");
+    };
+
+    function renderModalSanctions(asp) {
+      const totalHoras = calcularHorasSancion(asp);
+      const counter = document.getElementById("modalHoursCounter");
+      counter.textContent = `Suma total: ${totalHoras} h menos de franco`;
+      counter.classList.toggle("over-limit", totalHoras > LIMITE_HORAS_FRANCO);
+
+      const listEl = document.getElementById("modalSanctionsList");
+      if (!asp.sanciones || asp.sanciones.length === 0) {
+        listEl.innerHTML = `<p style="font-size: 0.82rem; color: var(--ink-muted);">Sin sanciones registradas.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = asp.sanciones.map((s) => `
+        <div class="sanction-item">
+          <div>
+            <div class="sanction-item-meta">${escapeHtml(s.articulo)}</div>
+            <div class="sanction-item-text">${escapeHtml(s.texto)}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="sanction-hours-tag">${Number(s.horas) || 0} h menos de franco</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeModalSanction('${asp.id}', '${s.id}')">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("modalSanctionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeModalAspiranteId) return;
+      const asp = aspirantes.find((a) => a.id === activeModalAspiranteId);
+      if (!asp) return;
+
+      const articulo = document.getElementById("modalArticulo").value.trim();
+      const texto = document.getElementById("modalTexto").value.trim();
+      const horas = parseInt(document.getElementById("modalHoras").value, 10);
+
+      if (!articulo || !texto || isNaN(horas) || horas <= 0) {
+        showToast("Complete artículo, texto y horas válidas.");
+        return;
+      }
+
+      asp.sanciones = asp.sanciones || [];
+      asp.sanciones.push({
+        id: "san-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        articulo,
+        texto,
+        horas
+      });
+
+      if (asp.conductaOverride === "AUTO") {
+        asp.conductaOverride = "INDICIPLINADO";
+      }
+
+      saveAspirantes();
+      document.getElementById("modalSanctionForm").reset();
+      renderModalSanctions(asp);
+      renderAll();
+
+      if (calcularHorasSancion(asp) > LIMITE_HORAS_FRANCO) {
+        showToast("¡Atención! El aspirante superó las 500 horas menos de franco.");
+      } else {
+        showToast("Sanción registrada y horas actualizadas.");
+      }
+    });
+
+    window.removeModalSanction = function (aspId, sanctionId) {
+      const asp = aspirantes.find((a) => a.id === aspId);
+      if (!asp) return;
+      asp.sanciones = (asp.sanciones || []).filter((s) => s.id !== sanctionId);
+      if (asp.sanciones.length === 0 && asp.conductaOverride === "INDICIPLINADO") {
+        asp.conductaOverride = "AUTO";
+      }
+      saveAspirantes();
+      renderModalSanctions(asp);
+      renderAll();
+      showToast("Sanción eliminada.");
+    };
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("sanctionsModal").classList.add("hidden");
+      activeModalAspiranteId = null;
+    });
+
+    document.getElementById("sanctionsModal").addEventListener("click", (e) => {
+      if (e.target.id === "sanctionsModal") {
+        document.getElementById("sanctionsModal").classList.add("hidden");
+        activeModalAspiranteId = null;
+      }
+    });
+
+    // Search & filter listeners
+    document.getElementById("internalSearchInput").addEventListener("input", renderConductLists);
+    document.getElementById("conductFilterSelect").addEventListener("change", renderConductLists);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("internalSearchInput").value = "";
+      document.getElementById("conductFilterSelect").value = "TODOS";
+      renderConductLists();
+    });
+
+    // Initial boot
+    renderDraftSanctions();
+    checkSession();
+  </script>
+</body>
+</html>
